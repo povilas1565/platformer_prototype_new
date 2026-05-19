@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://player_scene"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.35
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.35
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
+albedo_color = Color(0.2, 0.55, 1, 1)
+
+[sub_resource type="BoxShape3D" id="AttackShape"]
+size = Vector3(1.45, 1.1, 1.15)
+
+[sub_resource type="Animation" id="AnimIdle"]
+resource_name = "idle"
+length = 0.4
+
+[sub_resource type="Animation" id="AnimAttack"]
+resource_name = "attack"
+length = 0.25
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_player")
+surface_material_override/0 = SubResource("PlayerMaterial")
+
+[node name="AttackArea" type="Area3D" parent="."]
+monitoring = false
+
+[node name="AttackCollision" type="CollisionShape3D" parent="AttackArea"]
+position = Vector3(0, 0.35, -0.75)
+shape = SubResource("AttackShape")
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+position = Vector3(0, 7.5, 8.5)
+rotation_degrees = Vector3(-42, 0, 0)
+current = true
+fov = 48.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": {
+"attack": SubResource("AnimAttack"),
+"idle": SubResource("AnimIdle")
+}
+}

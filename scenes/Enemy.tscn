@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://enemy_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
+
+[sub_resource type="CapsuleShape3D" id="EnemyShape"]
+radius = 0.35
+height = 1.25
+
+[sub_resource type="CapsuleMesh" id="EnemyMesh"]
+radius = 0.35
+height = 1.25
+
+[sub_resource type="StandardMaterial3D" id="EnemyMaterial"]
+albedo_color = Color(1, 0.2, 0.15, 1)
+
+[sub_resource type="SphereShape3D" id="DetectionShape"]
+radius = 6.5
+
+[sub_resource type="BoxShape3D" id="AttackShape"]
+size = Vector3(1.25, 1.0, 1.25)
+
+[sub_resource type="Animation" id="AnimIdle"]
+resource_name = "idle"
+length = 0.4
+
+[sub_resource type="Animation" id="AnimHit"]
+resource_name = "hit"
+length = 0.2
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
+script = ExtResource("1_enemy")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("EnemyShape")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("EnemyMesh")
+surface_material_override/0 = SubResource("EnemyMaterial")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+
+[node name="DetectionCollision" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("DetectionShape")
+
+[node name="AttackArea" type="Area3D" parent="."]
+
+[node name="AttackCollision" type="CollisionShape3D" parent="AttackArea"]
+position = Vector3(0, 0.25, -0.75)
+shape = SubResource("AttackShape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": {
+"hit": SubResource("AnimHit"),
+"idle": SubResource("AnimIdle")
+}
+}
